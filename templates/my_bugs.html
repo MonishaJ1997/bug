@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bugs</h2>
+{% if bugs %}
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Date</th>
+    </tr>
+    {% for bug in bugs %}
+    <tr>
+      <td>{{ bug.title }}</td>
+      <td>{{ bug.description }}</td>
+      <td>{{ bug.date.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>No bugs reported yet.</p>
+{% endif %}
+{% endblock %}

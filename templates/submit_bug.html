@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submit Bug</h2>
+
+{% if last_bug %}
+<p><i>Last submitted bug: "{{ last_bug }}"</i></p>
+{% endif %}
+
+<form method="POST">
+  Title: <input type="text" name="title" required><br><br>
+  Description:<br>
+  <textarea name="description" rows="4" cols="40" required></textarea><br><br>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}
